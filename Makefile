@@ -2,18 +2,23 @@ CC=gcc -std=c11
 CFLAGS=-Wall -Wextra -Werror
 LDFLAGS=-lncurses
 
-all: pong pong_interactive
+SRCDIR=src
+BINDIR=bin
 
-pong: pong.o pong_common.o
+TARGET=$(BINDIR)/pong $(BINDIR)/pong_interactive
+
+all: $(TARGET)
+
+$(BINDIR)/pong: $(SRCDIR)/pong.o $(SRCDIR)/pong_common.o
 	$(CC) $(CFLAGS) $^ -o $@
 
-pong_interactive: pong_interactive.o pong_common.o
+$(BINDIR)/pong_interactive: $(SRCDIR)/pong_interactive.o $(SRCDIR)/pong_common.o
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
-%.o: %.c
+$(SRCDIR)%.o: $(SRCDIR)%.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f *.o pong pong_interactive
+	rm -rf $(SRCDIR)/*.o $(BINDIR)/*
 
 rebuild: clean all
