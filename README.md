@@ -1,68 +1,42 @@
 [На русском 🇷🇺](README_RUS.md)
 
 # Pong Game
-A classic implementation of the Pong game with two versions: console and interactive (ncurses). Common game logic is modularized in pong_common.
 
-![](./docs/pong-interactive.webp)
+A two-player terminal Pong written in C with two user interfaces.
 
-## Contents
+**Built:** January 27–28, 2024.
 
-- [Game Description](#game-description)
-- [How to Play](#how-to-play)
-- [Installation and Launch](#installation-and-launch)
-- [Project Structure](#project-structure)
-- [Technical Details](#technical-details)
+The project separates game rules from terminal rendering. The same match can run as a portable ANSI version or as a responsive ncurses version.
 
-## Game Description
+![Interactive ncurses version](docs/pong-interactive.webp)
 
-Pong is one of the first computer games, released in 1972 by Atari. The game simulates table tennis: two players control paddles (vertical bars) on opposite sides of the screen, bouncing a ball back and forth.
+## Implementation highlights
 
-## How to Play
+- `pong_common` contains ball movement, collisions, scoring and player controls.
+- The ANSI renderer uses blocking input and escape sequences.
+- The ncurses renderer uses timed, non-blocking input for continuous movement.
+- The ball is represented by its position and a two-dimensional direction vector.
+- Wall and paddle collisions update the vector independently.
+- Hitting a paddle edge changes the vertical direction.
+- The match ends when either player reaches 21 points.
 
-### Controls
-- **Player 1 (left)**: 
-  - `A` - move up
-  - `Z` - move down
-- **Player 2 (right)**: 
-  - `K` - move up
-  - `M` - move down
-  - `Q` - quit game
+## Build and run
 
-### Rules
-- Game goes up to 21 points
-- A point is scored when the opponent misses the ball
-- Ball speeds up after bouncing off paddles
-- Bounce angle depends on where the ball hits the paddle
-
-## Installation and Launch
-
-### Using Makefile (Recommended)
 ```bash
-make        # Build both versions
-make pong   # Build console version only
-make pong_interactive  # Build interactive version only
+make
+
+./bin/pong
+./bin/pong_interactive
 ```
 
-Or build manually:
+Controls:
 
-### Console Version
-```bash
-gcc pong.c -o pong
-./pong
-```
+- Player 1: `A` up, `Z` down;
+- Player 2: `K` up, `M` down;
+- `Q` — quit.
 
-### Interactive Version (ncurses)
-```bash
-gcc pong_interactive.c -o pong_interactive -lncurses
-./pong_interactive
-```
+The interactive version requires ncurses.
 
-## Technical Details
+## License
 
-### Console Version
-- Uses ANSI escape sequences for graphics
-- Blocking input
-
-### Interactive Version
-- Uses ncurses library
-- Non-blocking input with delay
+Apache License 2.0. See [LICENSE](LICENSE).
